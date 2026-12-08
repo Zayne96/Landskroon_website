@@ -1,26 +1,24 @@
 <!--{"title": "Dine — Landskroon", "description": "Seasonal plates and estate wines at Landskroon, on the slopes of Paarl Mountain. Lunch Wednesday to Sunday, dinner on weekends.", "slug": "dining", "hour": "18:30"}-->
-<body data-palette="golden" data-hour="18:30">
+<body class="has-hero-split" data-palette="golden" data-hour="18:30">
 <div class="page-wrapper">
 {{nav}}
 <main class="main-wrapper" id="main">
 
-  <section class="section_hero-page" data-palette-section data-palette="golden" data-hour="18:30">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="hero-page_head">
-          <div>
-            <p class="text-label">Dine · <span class="text-hour">18:30</span></p>
-            <h1 class="heading-style-h1 margin-top-small" data-split="lines">The farm,<br><span class="text-style-italic">at the table</span></h1>
-          </div>
-          <div data-reveal>
-            <p class="text-size-large">Lunch Wednesday to Sunday. Dinner on Friday and Saturday, when the room turns gold.</p>
-            <div class="button-group margin-top-small"><a class="button" href="enquire.html#dine">Book a table {{arrow}}</a><a class="button is-secondary" href="#menus">Menus</a></div>
-          </div>
-        </div>
-        <figure class="media hero-page_media is-arch" data-parallax>
-          <img class="media_image" src="images/photo-red-pour.webp" alt="Cabernet Sauvignon being poured into a glass">
-          <figcaption class="media_tag">Placeholder · Shot 05 · Dining room, arched windows, dusk</figcaption>
-        </figure>
+  <!-- HERO — split: page colour + photograph, fits the first screen -->
+  <section class="section_hero-split" data-hero-split data-palette-section data-palette="golden" data-hour="18:30">
+    <div class="hero-split_media">
+      <figure class="media">
+        <img class="media_image" src="images/photo-red-pour.webp" alt="Cabernet Sauvignon being poured into a glass" fetchpriority="high">
+        <figcaption class="media_tag">Placeholder from the current site · Shot 05 · Dining room through the arched windows, dusk</figcaption>
+      </figure>
+    </div>
+    <div class="hero-split_content">
+      <div class="hero-split_inner">
+        <p class="text-label hero-split_fade">Dine · <span class="text-hour">18:30</span></p>
+        <h1 class="heading-style-h1 hero-split_title" data-hero-title>The farm,<br><span class="text-style-italic">at the table</span></h1>
+        <p class="text-size-large hero-split_intro hero-split_fade">Seasonal plates for the middle of the table, poured with wines from our own cellar.</p>
+        <div class="button-group hero-split_fade"><a class="button" href="enquire.html#dine">Book a table {{arrow}}</a><a class="button is-secondary" href="#menus">Menus</a></div>
+        <dl class="hero-split_meta"><div class="hero-split_meta-item"><dt>Lunch</dt><dd>Wed–Sun</dd></div><div class="hero-split_meta-item"><dt>Dinner</dt><dd>Fri–Sat</dd></div></dl>
       </div>
     </div>
   </section>

@@ -1,23 +1,24 @@
 <!--{"title": "The Farm — Landskroon", "description": "Five generations of the De Villiers family on the south-western slopes of Paarl Mountain.", "slug": "about", "hour": "06:30"}-->
-<body data-palette="dawn" data-hour="06:30">
+<body class="has-hero-split" data-palette="dawn" data-hour="06:30">
 <div class="page-wrapper">
 {{nav}}
 <main class="main-wrapper" id="main">
 
-  <section class="section_hero-page" data-palette-section data-palette="dawn" data-hour="06:30">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="hero-page_head">
-          <div>
-            <p class="text-label">The Farm · <span class="text-hour">06:30</span></p>
-            <h1 class="heading-style-h1 margin-top-small" data-split="lines">Five generations<br><span class="text-style-italic">on the mountain</span></h1>
-          </div>
-          <p class="text-size-large" data-reveal>Landskroon lies on the south-western slopes of Paarl Mountain, forty minutes from Cape Town, looking out across the valley to Table Mountain.</p>
-        </div>
-        <figure class="media hero-page_media is-arch" data-parallax>
-          <img class="media_image" src="images/photo-homestead-oak.webp" alt="The gabled homestead under a large oak">
-          <figcaption class="media_tag">Placeholder · Shot 12 · Homestead and oaks, early light</figcaption>
-        </figure>
+  <!-- HERO — split: page colour + photograph, fits the first screen -->
+  <section class="section_hero-split" data-hero-split data-palette-section data-palette="dawn" data-hour="06:30">
+    <div class="hero-split_media">
+      <figure class="media">
+        <img class="media_image" src="images/photo-homestead-oak.webp" alt="The gabled homestead under a large oak" fetchpriority="high">
+        <figcaption class="media_tag">Placeholder from the current site · Shot 12 · Homestead and oaks, early light</figcaption>
+      </figure>
+    </div>
+    <div class="hero-split_content">
+      <div class="hero-split_inner">
+        <p class="text-label hero-split_fade">The Farm · <span class="text-hour">06:30</span></p>
+        <h1 class="heading-style-h1 hero-split_title" data-hero-title>Five generations<br><span class="text-style-italic">on the mountain</span></h1>
+        <p class="text-size-large hero-split_intro hero-split_fade">Landskroon lies on the south-western slopes of Paarl Mountain, forty minutes from Cape Town, looking out across the valley to Table Mountain.</p>
+        <div class="button-group hero-split_fade"><a class="button" href="#generations">Our story {{arrow}}</a><a class="button is-secondary" href="https://www.landskroonwines.com" rel="noopener">Wine shop</a></div>
+        <dl class="hero-split_meta"><div class="hero-split_meta-item"><dt>Family</dt><dd>De Villiers</dd></div><div class="hero-split_meta-item"><dt>Slopes</dt><dd>Paarl Mountain</dd></div></dl>
       </div>
     </div>
   </section>
@@ -32,7 +33,7 @@
   </section>
 
   <!-- GENERATIONS -->
-  <section data-palette-section data-palette="morning" data-hour="09:00">
+  <section id="generations" data-palette-section data-palette="morning" data-hour="09:00">
     <div class="padding-global padding-section-large padding-top">
       <div class="container-large">
         <div class="hero-page_head">

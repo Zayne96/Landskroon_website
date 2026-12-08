@@ -179,11 +179,16 @@
   const nav = document.querySelector(".nav_component");
   const menu = document.querySelector(".menu_component");
   const toggle = document.querySelector(".nav_toggle");
-  const heroEl = document.querySelector(".section_hero-home");
+  const heroHome = document.querySelector(".section_hero-home");
+  const heroSplit = document.querySelector(".section_hero-split");
+  const phone = matchMedia("(max-width: 767px)");
+  // The nav floats light over a full-bleed photo: always on home, on phones for split heroes
+  const getHero = () => heroHome || (heroSplit && phone.matches ? heroSplit : null);
   let lastY = 0;
   const onScroll = () => {
     const y = window.scrollY;
     if (!nav) return;
+    const heroEl = getHero();
     const overHero = heroEl ? y < heroEl.offsetHeight - nav.offsetHeight : false;
     nav.classList.toggle("is-past-hero", !overHero);
     nav.classList.toggle("is-scrolled", y > 40 && !overHero);
@@ -290,6 +295,37 @@
       scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
     gsap.to(hero.querySelector(".hero_content"), { yPercent: -18, opacity: 0, ease: "none",
       scrollTrigger: { trigger: hero, start: "35% top", end: "bottom top", scrub: true } });
+  }
+
+  /* ------------------------------------------------------------------
+     5b. Inner-page split hero
+     Load: the photograph wipes up from the bottom edge and settles from
+     1.15x; the title rises line by line; supporting copy follows; the rule
+     draws left to right and the two facts fade in.
+     Scroll: the photograph drifts inside its panel.
+     ------------------------------------------------------------------ */
+  const split = document.querySelector("[data-hero-split]");
+  if (split && motion) {
+    const fig = split.querySelector(".hero-split_media .media");
+    const img = fig.querySelector("img");
+    const title = split.querySelector("[data-hero-title]");
+    const fades = split.querySelectorAll(".hero-split_fade");
+    const meta = split.querySelector(".hero-split_meta");
+    ready.then(() => {
+      const lines = window.SplitText
+        ? SplitText.create(title, { type: "lines", mask: "lines", linesClass: "split-line" }).lines
+        : [title];
+      gsap.set([title, ...fades], { visibility: "visible" });
+      gsap.timeline({ delay: 0.1 })
+        .fromTo(fig, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" }, 0)
+        .fromTo(img, { scale: 1.15 }, { scale: 1, duration: 2.4, ease: "expo.out" }, 0.2)
+        .from(lines, { yPercent: 115, autoAlpha: 0, duration: 1.4, ease: "expo.out", stagger: 0.1 }, 0.45)
+        .from(fades, { autoAlpha: 0, y: 16, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.75)
+        .to(meta, { "--rule": 1, duration: 1.3, ease: "expo.inOut" }, 0.95)
+        .to(split.querySelectorAll(".hero-split_meta-item"), { opacity: 1, duration: 0.9, ease: "power2.out", stagger: 0.08 }, 1.4);
+    });
+    gsap.fromTo(fig, { yPercent: 0 }, { yPercent: 7, ease: "none", immediateRender: false,
+      scrollTrigger: { trigger: split, start: "top top", end: "bottom top", scrub: true } });
   }
 
   /* ------------------------------------------------------------------

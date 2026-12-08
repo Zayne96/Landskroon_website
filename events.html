@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f4eee4">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/landskroon.css?v=202612081653">
+<link rel="stylesheet" href="css/landskroon.css?v=202612081700">
 <script>
   /* Failsafe: never leave content hidden if motion is off or scripts fail */
   (function (d) {
@@ -18,7 +18,7 @@
   })(document.documentElement);
 </script>
 </head>
-<body data-palette="noon" data-hour="13:00">
+<body class="has-hero-split" data-palette="noon" data-hour="13:00">
 <div class="page-wrapper">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav_component">
@@ -58,23 +58,21 @@
 
 <main class="main-wrapper" id="main">
 
-  <section class="section_hero-page" data-palette-section data-palette="noon" data-hour="13:00">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="hero-page_head">
-          <div>
-            <p class="text-label">Lawns &amp; Events · <span class="text-hour">13:00</span></p>
-            <h1 class="heading-style-h1 margin-top-small" data-split="lines">Lawns for<br><span class="text-style-italic">the long days</span></h1>
-          </div>
-          <div data-reveal>
-            <p class="text-size-large">Weddings, celebrations and company days, with Paarl Mountain behind you and the valley at your feet.</p>
-            <div class="button-group margin-top-small"><a class="button" href="enquire.html#event">Plan an event <svg class="button_arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="button is-secondary" href="#spaces">The spaces</a></div>
-          </div>
-        </div>
-        <figure class="media hero-page_media" data-parallax>
-          <img class="media_image" src="images/photo-farm-panorama.webp" alt="The farm buildings and lawns beside the water, hills behind">
-          <figcaption class="media_tag">Placeholder · Shot 11 · Ceremony set on the lawn, mountain behind</figcaption>
-        </figure>
+  <!-- HERO — split: page colour + photograph, fits the first screen -->
+  <section class="section_hero-split" data-hero-split data-palette-section data-palette="noon" data-hour="13:00">
+    <div class="hero-split_media">
+      <figure class="media">
+        <img class="media_image" src="images/photo-driveway-lawn.webp" alt="The farm road past green lawns towards the mountains" fetchpriority="high">
+        <figcaption class="media_tag">Placeholder from the current site · Shot 11 · Ceremony set on the lawn, mountain behind</figcaption>
+      </figure>
+    </div>
+    <div class="hero-split_content">
+      <div class="hero-split_inner">
+        <p class="text-label hero-split_fade">Lawns &amp; Events · <span class="text-hour">13:00</span></p>
+        <h1 class="heading-style-h1 hero-split_title" data-hero-title>Lawns for<br><span class="text-style-italic">the long days</span></h1>
+        <p class="text-size-large hero-split_intro hero-split_fade">Weddings, celebrations and company days, with Paarl Mountain behind you and the valley at your feet.</p>
+        <div class="button-group hero-split_fade"><a class="button" href="enquire.html#event">Plan an event <svg class="button_arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="button is-secondary" href="#spaces">The spaces</a></div>
+        <dl class="hero-split_meta"><div class="hero-split_meta-item"><dt>Spaces</dt><dd>Two lawns, one terrace</dd></div><div class="hero-split_meta-item"><dt>Guests</dt><dd>Up to 220</dd></div></dl>
       </div>
     </div>
   </section>
@@ -98,7 +96,7 @@
         </div>
         <div class="spaces_list margin-top-large">
           <article class="spaces_item">
-            <figure class="media spaces_media is-arch" data-parallax data-cursor="Enquire"><img class="media_image" src="images/photo-driveway-lawn.webp" alt="The farm road past green lawns towards the mountains" loading="lazy"><figcaption class="media_tag">Shot 02 · The Oak Lawn</figcaption></figure>
+            <figure class="media spaces_media is-arch" data-parallax data-cursor="Enquire"><img class="media_image" src="images/photo-homestead-oak.webp" alt="The gabled homestead under a large oak" loading="lazy"><figcaption class="media_tag">Shot 02 · The Oak Lawn</figcaption></figure>
             <div>
               <p class="text-hour">I</p>
               <h3 class="heading-style-h2 margin-top-small">The Oak Lawn</h3>
@@ -289,6 +287,6 @@
 <script src="vendor/SplitText.min.js" defer></script>
 <script src="vendor/DrawSVGPlugin.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/landskroon.js?v=202612081653" defer></script>
+<script src="js/landskroon.js?v=202612081700" defer></script>
 </body>
 </html>

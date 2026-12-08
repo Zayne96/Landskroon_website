@@ -34,7 +34,7 @@ The prototype is plain HTML/CSS/JS written to map straight into Webflow. Classes
 
 ## Performance budget
 - Fonts: ~105 KB woff2, preloaded.
-- JS: GSAP + plugins + Lenis ≈ 150 KB min (≈55 KB gzipped) + kit 18 KB.
+- JS: GSAP + plugins + Lenis ≈ 150 KB min (≈55 KB gzipped) + kit 23 KB (≈7 KB gzipped).
 - No WebGL, no video in the mock-up. Real photography: export WebP at 2400px max, `loading="lazy"` below the fold, `fetchpriority="high"` on the hero only.
 
 ## Hour budget (against 35 h)

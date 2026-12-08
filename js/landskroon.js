@@ -279,7 +279,7 @@
         .fromTo(fig, { clipPath: "inset(49.6% 0% 49.6% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.9, ease: "expo.inOut" }, 0)
         .fromTo(img, { scale: 1.22 }, { scale: 1, duration: 2.8, ease: "expo.out" }, 0.25)
         .fromTo(".hero_dawn", { opacity: 0.85 }, { opacity: 0, duration: 2.6, ease: "power2.out" }, 0.3)
-        .from(chars, { yPercent: 108, duration: 1.5, ease: "expo.out", stagger: 0.045 }, 1.05)
+        .from(chars, { yPercent: 125, autoAlpha: 0, duration: 1.5, ease: "expo.out", stagger: 0.045 }, 1.05)
         .to(meta, { "--rule": 1, duration: 1.5, ease: "expo.inOut" }, 1.35)
         .from(metaItems, { opacity: 0, y: 14, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 1.7)
         .from(nav, { opacity: 0, y: -12, duration: 1.1, ease: "expo.out" }, 1.7);

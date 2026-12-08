@@ -9,11 +9,17 @@ Run:  python3 tools/build.py
 """
 import json
 import re
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 partials = {p.stem: p.read_text() for p in (SRC / "partials").glob("*.html")}
+# Cache-busting: GitHub Pages caches CSS/JS for 10 minutes; a new version string forces fresh files
+VERSION = time.strftime("%Y%m%d%H%M")
+for k in partials:
+    partials[k] = (partials[k].replace('css/landskroon.css"', f'css/landskroon.css?v={VERSION}"')
+                              .replace('js/landskroon.js"', f'js/landskroon.js?v={VERSION}"'))
 
 ICONS = {
     "arrow": '<svg class="button_arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',

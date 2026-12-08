@@ -179,11 +179,14 @@
   const nav = document.querySelector(".nav_component");
   const menu = document.querySelector(".menu_component");
   const toggle = document.querySelector(".nav_toggle");
+  const heroEl = document.querySelector(".section_hero-home");
   let lastY = 0;
   const onScroll = () => {
     const y = window.scrollY;
     if (!nav) return;
-    nav.classList.toggle("is-scrolled", y > 40 && !nav.classList.contains("is-on-media"));
+    const overHero = heroEl ? y < heroEl.offsetHeight - nav.offsetHeight : false;
+    nav.classList.toggle("is-past-hero", !overHero);
+    nav.classList.toggle("is-scrolled", y > 40 && !overHero);
     const menuOpen = menu && menu.classList.contains("is-open");
     nav.classList.toggle("is-hidden", !menuOpen && y > 400 && y > lastY + 2);
     if (y < lastY - 2) nav.classList.remove("is-hidden");
@@ -254,26 +257,39 @@
   });
 
   /* ------------------------------------------------------------------
-     5. Home hero: arch opens to full bleed as you scroll
+     5. Home hero — "first light"
+     Load: the photograph opens from a thin horizon line, settles from 1.22x
+     scale while a dark veil lifts (sunrise), then the estate wordmark rises
+     letter by letter and the meta rule draws out from the centre.
+     Scroll: the photograph drifts slower than the page; content lifts away.
      ------------------------------------------------------------------ */
-  const hero = document.querySelector("[data-hero-arch]");
+  const hero = document.querySelector("[data-hero]");
   if (hero && motion) {
-    const arch = hero.querySelector(".hero_arch");
-    const img = hero.querySelector(".hero_arch img");
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: hero, start: "top top", end: "bottom bottom", scrub: 0.6,
-        onUpdate: (self) => nav?.classList.toggle("is-on-media", self.progress > 0.55 && self.progress < 0.999),
-        onLeave: () => nav?.classList.remove("is-on-media"),
-      },
-    });
-    tl.to(arch, { "--arch-x": "0%", "--arch-top": "0%", "--arch-r": "0vw", duration: 1 }, 0)
-      .to(img, { scale: 1, duration: 1 }, 0)
-      .to(".hero_wordmark", { yPercent: -60, opacity: 0, duration: 0.45 }, 0)
-      .to(".hero_scroll", { opacity: 0, duration: 0.15 }, 0)
-      .to(".hero_shade", { opacity: 1, duration: 0.4 }, 0.6)
-      .fromTo(".hero_overlay", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
+    const fig = hero.querySelector(".hero_figure");
+    const img = fig.querySelector("img");
+    const word = hero.querySelector("[data-hero-word]");
+    const meta = hero.querySelector(".hero_meta");
+    const metaItems = hero.querySelectorAll(".hero_meta-item");
+    const play = () => {
+      const chars = window.SplitText
+        ? SplitText.create(word, { type: "chars", charsClass: "split-char", mask: "chars" }).chars
+        : [word];
+      gsap.set([word, ...metaItems], { visibility: "visible" });
+      gsap.timeline({ delay: 0.15 })
+        .fromTo(fig, { clipPath: "inset(49.6% 0% 49.6% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.9, ease: "expo.inOut" }, 0)
+        .fromTo(img, { scale: 1.22 }, { scale: 1, duration: 2.8, ease: "expo.out" }, 0.25)
+        .fromTo(".hero_dawn", { opacity: 0.85 }, { opacity: 0, duration: 2.6, ease: "power2.out" }, 0.3)
+        .from(chars, { yPercent: 108, duration: 1.5, ease: "expo.out", stagger: 0.045 }, 1.05)
+        .to(meta, { "--rule": 1, duration: 1.5, ease: "expo.inOut" }, 1.35)
+        .from(metaItems, { opacity: 0, y: 14, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 1.7)
+        .from(nav, { opacity: 0, y: -12, duration: 1.1, ease: "expo.out" }, 1.7);
+    };
+    ready.then(play);
+
+    gsap.to(hero.querySelector(".hero_media"), { yPercent: 16, ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(hero.querySelector(".hero_content"), { yPercent: -18, opacity: 0, ease: "none",
+      scrollTrigger: { trigger: hero, start: "35% top", end: "bottom top", scrub: true } });
   }
 
   /* ------------------------------------------------------------------

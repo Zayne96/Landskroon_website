@@ -24,7 +24,7 @@ GitHub Pages: serve from the repo root on `main`.
 Pages are assembled from `src/` so the nav and footer stay identical everywhere:
 ```bash
 python3 tools/build.py              # src/pages + src/partials → *.html
-python3 tools/make_placeholders.py  # regenerate images/shot-*.svg
+python3 tools/grade_photos.py <dir>  # crop + grade placeholder photos → images/photo-*.webp
 ```
 Edit `src/`, not the root `.html` files.
 
@@ -33,8 +33,8 @@ Edit `src/`, not the root `.html` files.
 css/landskroon.css      tokens (→ Webflow Variables), utilities, components
 js/landskroon.js        attribute-driven motion + behaviour kit
 vendor/                 GSAP 3.13 (+ScrollTrigger, SplitText, DrawSVG), Lenis 1.3
-fonts/                  Instrument Serif, Instrument Sans (OFL)
-images/                 art-directed placeholders, one per shot
+fonts/                  Newsreader, Instrument Sans (OFL)
+images/                 placeholder photos from the current site, graded
 src/                    page sources and shared partials
 docs/                   audit, sitemap, Webflow build notes, shot list
 ```

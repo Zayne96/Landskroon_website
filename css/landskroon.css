@@ -42,6 +42,8 @@
   --radius-arch: 50vw 50vw 0 0;
   --ease-out: cubic-bezier(.22, .61, .36, 1);
   --nav-h: 4.75rem;
+  /* Estate wordmark: fills the content width exactly (10 tracked caps ≈ 7.7em) */
+  --wordmark-size: calc(min(100vw - 2 * var(--space-gutter), 82rem) / 7.7);
 }
 
 /* Derived tokens: declared wherever the day tokens can change, so they recompute */
@@ -103,7 +105,7 @@ body::after {
 .hide { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.heading-style-display { font: 300 clamp(3rem, 11.2vw, 12.5rem)/.85 var(--font-serif); letter-spacing: .06em; text-transform: uppercase; }
+.heading-style-display { font: 300 var(--wordmark-size)/.85 var(--font-serif); letter-spacing: .06em; text-transform: uppercase; }
 .heading-style-h1 { font: 300 clamp(2.75rem, 6vw, 5.75rem)/1.02 var(--font-serif); letter-spacing: -.022em; text-wrap: balance; }
 .heading-style-h2 { font: 300 clamp(2.2rem, 4.2vw, 3.9rem)/1.06 var(--font-serif); letter-spacing: -.018em; text-wrap: balance; }
 .heading-style-h3 { font: 350 clamp(1.5rem, 2.1vw, 2rem)/1.15 var(--font-serif); letter-spacing: -.01em; }
@@ -232,7 +234,7 @@ html.hide-shot-tags .sample-flag { display: none; }
 .hero_dawn { position: absolute; inset: 0; background: #140f0c; opacity: 0; pointer-events: none; }
 .hero_shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20, 14, 11, .46) 0%, rgba(20, 14, 11, 0) 20%, rgba(20, 14, 11, 0) 40%, rgba(20, 14, 11, .28) 62%, rgba(20, 14, 11, .7) 100%); }
 .hero_content { position: absolute; inset: auto 0 0; padding-bottom: clamp(1.5rem, 3.6vh, 2.75rem); }
-.hero_wordmark { margin: 0 -.06em 0 0; font: 300 clamp(2.9rem, 11.4vw, 12.75rem)/.8 var(--font-serif); letter-spacing: .06em; text-transform: uppercase; text-align: center; white-space: nowrap; }
+.hero_wordmark { margin: 0 -.06em -.16em 0; font: 300 var(--wordmark-size)/1.12 var(--font-serif); letter-spacing: .06em; text-transform: uppercase; text-align: center; white-space: nowrap; }
 .hero_meta { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; align-items: start; margin-top: clamp(1.4rem, 3.4vh, 2.4rem); padding-top: 1.15rem; font-size: .95rem; line-height: 1.5; }
 .hero_meta::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgba(246, 239, 228, .4); transform: scaleX(var(--rule, 1)); transform-origin: 50% 50%; }
 .hero_meta-muted { color: rgba(246, 239, 228, .72); }
@@ -463,7 +465,7 @@ body[data-palette="dusk"] .form_error, body[data-palette="night"] .form_error { 
 .footer_col a { text-decoration: none; } .footer_col a:hover { text-decoration: underline; }
 .footer_newsletter { display: flex; gap: .5rem; margin-top: .75rem; max-width: 26rem; }
 .footer_newsletter .form_input { min-height: 3rem; }
-.footer_wordmark { font: 300 clamp(3rem, 11.2vw, 12.5rem)/.85 var(--font-serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-align: center; margin-top: clamp(3rem, 8vw, 7rem); }
+.footer_wordmark { font: 300 var(--wordmark-size)/.85 var(--font-serif); letter-spacing: .06em; margin-right: -.06em; text-transform: uppercase; white-space: nowrap; text-align: center; margin-top: clamp(3rem, 8vw, 7rem); }
 .footer_bottom { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; border-top: 1px solid var(--day-line); font-size: .85rem; color: var(--day-muted); }
 .footer_toggle { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; color: inherit; font-size: inherit; }
 @media (max-width: 900px) { .footer_top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer_col:first-child { grid-column: 1 / -1; } }

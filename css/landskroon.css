@@ -77,7 +77,7 @@ body { margin: 0; background: var(--day-bg); color: var(--day-ink); font: 400 1.
 .hero-split_intro { max-width: 30rem; color: var(--day-muted); }
 .hero-split_meta { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(.5rem, 3vh, 2rem); padding-top: 1.1rem; font-size: .95rem; line-height: 1.45; }
 .intro_grid { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 2rem 4rem; }
-.paths_list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+.paths_list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); padding-bottom: 100px; }
 .paths_item { display: grid; gap: 1.25rem; text-decoration: none; }
 .paths_meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-top: 1px solid var(--day-line); padding-top: 1rem; }
 .day_layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
@@ -154,7 +154,7 @@ body { margin: 0; background: var(--day-bg); color: var(--day-ink); font: 400 1.
 .footer_ridge { width: 100%; height: auto; color: var(--day-ink); opacity: .55; margin-bottom: -1px; }
 .footer_top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
 .footer_col { display: grid; gap: .6rem; align-content: start; font-size: .95rem; }
-.footer_newsletter { display: flex; gap: .5rem; margin-top: .75rem; max-width: 26rem; }
+.footer_newsletter { display: flex; gap: 1rem; margin-top: .75rem; max-width: 26rem; flex-direction: column; }
 .footer_wordmark { font: 300 var(--wordmark-size)/.85 var(--font-serif); letter-spacing: .06em; margin-right: -.06em; text-transform: uppercase; white-space: nowrap; text-align: center; margin-top: clamp(3rem, 8vw, 7rem); }
 .footer_bottom { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.75rem; border-top: 1px solid var(--day-line); font-size: .85rem; color: var(--day-muted); }
 .footer_toggle { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; color: inherit; font-size: inherit; }

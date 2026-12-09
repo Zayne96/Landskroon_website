@@ -21,12 +21,15 @@ python3 -m http.server 8000   # then open http://localhost:8000
 GitHub Pages: serve from the repo root on `main`.
 
 ## Edit
-Pages are assembled from `src/` so the nav and footer stay identical everywhere:
+Every page is a normal, self-contained HTML file: open the folder in Pinegrow (or any editor) and edit the pages directly.
+- Styles live in `css/landskroon.css`; colour and type tokens sit at the top as CSS variables.
+- The nav and footer are repeated in each page. Change them on one page, then copy to the others (or use Pinegrow's components to keep them in sync).
+- Motion is attribute-driven (`data-split`, `data-reveal`, `data-palette` …). See the style guide page and `docs/03-webflow-build-notes.md`.
+- After changing CSS or JS, bump the `?v=` number on their `<link>`/`<script>` tags so GitHub Pages serves the new file.
+
 ```bash
-python3 tools/build.py              # src/pages + src/partials → *.html
 python3 tools/grade_photos.py <dir>  # crop + grade placeholder photos → images/photo-*.webp
 ```
-Edit `src/`, not the root `.html` files.
 
 ## Structure
 ```
@@ -35,7 +38,6 @@ js/landskroon.js        attribute-driven motion + behaviour kit
 vendor/                 GSAP 3.13 (+ScrollTrigger, SplitText, DrawSVG), Lenis 1.3
 fonts/                  Newsreader, Instrument Sans (OFL)
 images/                 placeholder photos from the current site, graded
-src/                    page sources and shared partials
 docs/                   audit, sitemap, Webflow build notes, shot list
 ```
 

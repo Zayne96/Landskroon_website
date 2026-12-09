@@ -7,7 +7,7 @@ The prototype is plain HTML/CSS/JS written to map straight into Webflow. Classes
 2. **Variables** — create the colour collection from `:root` in `css/landskroon.css` (`color-linen` … `color-vine`). Create three more variables, `day-bg`, `day-ink` and `day-accent`. The page colour reads from these, and the script writes to them.
 3. **Global classes** — `padding-global`, `container-large/medium/small`, `padding-section-large/medium`, `heading-style-*`, `text-size-*`, `text-label`, `text-hour`, `button` (+ `is-secondary`, `is-small`, `is-light`), `text-link`, `media` (+ `is-arch`), `media_tag`.
 4. **Custom code (site-wide, before `</body>`)** — GSAP core, ScrollTrigger, SplitText, DrawSVG (all free since 3.13), Lenis, then the contents of `js/landskroon.js`. Use the jsDelivr CDN URLs for the same versions (gsap 3.13.0, lenis 1.3.30) instead of the `vendor/` files.
-5. **Head code** — the 4-line failsafe script from `src/partials/head.html` and `class="js-motion"` on `<html>` (add via a small inline script: `document.documentElement.classList.add('js-motion')`).
+5. **Head code** — the 4-line failsafe script from the `<head>` of any page and `class="js-motion"` on `<html>` (add via a small inline script: `document.documentElement.classList.add('js-motion')`).
 6. **Body attributes per page** — `data-palette` and `data-hour` on the Body (Page settings → custom attributes); Enquire also gets `data-live-time`.
 
 ## Interactions
